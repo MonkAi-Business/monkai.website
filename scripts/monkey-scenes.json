@@ -1,129 +1,130 @@
 [
   {
     "id": "desk",
-    "file": "Clip_1_-_Monkey_working_202607281057.mp4",
-    "duration": 8.0,
+    "file": "monkai-scene-01.mp4",
+    "duration": 5.041667,
     "transition": 0.0,
-    "trimEnd": 8
+    "trimStart": 0.583333,
+    "trimEnd": 4.583333
   },
   {
     "id": "laptop",
-    "file": "Monkey_looks_at_laptop_screen_202607281058.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.988635,
-    "trimEnd": 8
+    "file": "monkai-scene-02.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "door",
-    "file": "Monkey_opens_door_to_jungle_202607281058.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.374994,
-    "trimEnd": 8
+    "file": "monkai-scene-03.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "view",
-    "file": "Monkey_admiring_jungle_view_202607281058.mp4",
-    "duration": 10.01,
-    "transition": 0.45,
+    "file": "monkai-scene-04.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
     "trimStart": 0,
-    "trimEnd": 10.005
+    "trimEnd": 5.041667
   },
   {
     "id": "vine",
-    "file": "Monkey_swings_on_vine_202607281058.mp4",
-    "duration": 9.5,
-    "transition": 0.22,
+    "file": "monkai-scene-05.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
     "trimStart": 0,
-    "trimEnd": 9.5
+    "trimEnd": 5.041667
   },
   {
     "id": "team",
-    "file": "Monkey_jumps_to_second_platform_202607281058.mp4",
-    "duration": 8.0,
-    "transition": 0.22,
-    "trimStart": 0.112184,
-    "trimEnd": 8
+    "file": "monkai-scene-06.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "approach",
-    "file": "Monkey_crosses_rope_bridge_to_202607281058.mp4",
-    "duration": 8.0,
-    "transition": 0.22,
-    "trimStart": 0.999984,
-    "trimEnd": 8
+    "file": "monkai-scene-07.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "levels",
-    "file": "Monkey_climbs_three_platforms_202607281816.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.979744,
-    "trimEnd": 8
+    "file": "monkai-scene-08.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "use-cases",
-    "file": "Create_this_clip_with_Veo_202607281830.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.959798,
-    "trimEnd": 8
+    "file": "monkai-scene-09.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "services",
-    "file": "Monkey_selects_tools_from_wall_202607281830.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 1.033158,
-    "trimEnd": 6.985
+    "file": "monkai-scene-10.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "beyond-chat",
-    "file": "Monkey_puts_on_smart_glasses_202607281833.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.041663,
-    "trimEnd": 8
+    "file": "monkai-scene-11.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "ai-act",
-    "file": "Monkey_passes_safety_checkpoint_202607281857.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.969772,
-    "trimEnd": 8
+    "file": "monkai-scene-12.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "agreement",
-    "file": "Two_monkeys_handshake_at_table_202607281857.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.966214,
-    "trimEnd": 8
+    "file": "monkai-scene-13.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "blog",
-    "file": "Monkey_writing_on_page_202607281858.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.981521,
-    "trimEnd": 8
+    "file": "monkai-scene-14.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "faq",
-    "file": "Monkeys_open_hatches_with_vines_202607281906.mp4",
-    "duration": 8.0,
-    "transition": 0.18,
-    "trimStart": 0.969772,
-    "trimEnd": 8
+    "file": "monkai-scene-15.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 5.041667
   },
   {
     "id": "contact",
-    "file": "Monkey_bumps_tree,_finds_card_202607290832.mp4",
-    "duration": 8.0,
-    "trimStart": 0.999688,
-    "trimEnd": 7.6,
-    "transition": 0.18
+    "file": "monkai-scene-16.mp4",
+    "duration": 5.041667,
+    "transition": 0.0,
+    "trimStart": 0,
+    "trimEnd": 4
   }
 ]

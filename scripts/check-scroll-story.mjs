@@ -235,8 +235,8 @@ if (existsSync(componentPath)) {
     'Geen enkel storyhoofdstuk mag nog op beeldmateriaal wachten.',
   );
   expect(
-    component.includes("{ id: 'faq', timeStart: 106.08, timeEnd: 113.11, footage: 'ready' }")
-      && component.includes("{ id: 'contact', timeStart: 113.11, timeEnd: 119.71, footage: 'ready' }"),
+    component.includes("{ id: 'faq', timeStart: 69.542, timeEnd: 74.583, footage: 'ready' }")
+      && component.includes("{ id: 'contact', timeStart: 74.583, timeEnd: 78.583, footage: 'ready' }"),
     'FAQ en contact moeten elk hun eigen aaneensluitende tijdsbereik hebben.',
   );
 
@@ -310,6 +310,10 @@ if (existsSync(componentPath)) {
     component.includes('timings[index].weight = chapter.offsetHeight'),
     'De scrolltoewijzing moet de echte hoofdstukhoogte als gewicht gebruiken.',
   );
+  expect(
+    component.includes('isEdge ? window.innerHeight / 2 : 0'),
+    'Het eerste en laatste hoofdstuk moeten een half scherm minder meetellen, anders loopt de scène niet gelijk met haar kader.',
+  );
 
   expect(
     component.includes('story.dataset.activePanelSide'),
@@ -372,17 +376,10 @@ if (existsSync(manifestPath)) {
     'Het manifest moet de zestien filmscènes in de verhaallijnvolgorde bevatten.',
   );
 
-  const expectedNewFiles = {
-    levels: 'Monkey_climbs_three_platforms_202607281816.mp4',
-    'use-cases': 'Create_this_clip_with_Veo_202607281830.mp4',
-    services: 'Monkey_selects_tools_from_wall_202607281830.mp4',
-    'beyond-chat': 'Monkey_puts_on_smart_glasses_202607281833.mp4',
-    'ai-act': 'Monkey_passes_safety_checkpoint_202607281857.mp4',
-    agreement: 'Two_monkeys_handshake_at_table_202607281857.mp4',
-    blog: 'Monkey_writing_on_page_202607281858.mp4',
-    faq: 'Monkeys_open_hatches_with_vines_202607281906.mp4',
-    contact: 'Monkey_bumps_tree,_finds_card_202607290832.mp4',
-  };
+  const expectedNewFiles = Object.fromEntries(expectedSceneIds.map((id, index) => [
+    id,
+    `monkai-scene-${String(index + 1).padStart(2, '0')}.mp4`,
+  ]));
 
   for (const [id, file] of Object.entries(expectedNewFiles)) {
     expect(
@@ -391,11 +388,11 @@ if (existsSync(manifestPath)) {
     );
   }
   expect(
-    Number(manifest.find((scene) => scene.id === 'contact')?.trimStart) > 0,
-    'Het gekozen startpunt van de contactclip moet in het manifest bewaard blijven.',
+    Number(manifest.find((scene) => scene.id === 'desk')?.trimStart) > 0,
+    'Het gekozen startpunt van de openingsclip moet in het manifest bewaard blijven.',
   );
   expect(
-    Number(manifest.find((scene) => scene.id === 'contact')?.trimEnd) === 7.6,
+    Number(manifest.find((scene) => scene.id === 'contact')?.trimEnd) === 4,
     'De contactclip moet op het gekozen open-ogen-eindframe stoppen.',
   );
 }

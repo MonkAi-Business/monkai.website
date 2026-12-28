@@ -32,22 +32,22 @@ const pad = (value: number) => String(value).padStart(2, '0');
 // de pagina leest. De grenzen hieronder zijn de echte snijpunten uit
 // scripts/monkey-scenes.json (cumulatieve som van trimEnd - trimStart).
 const chapters = [
-  { id: 'hero', timeStart: 0, timeEnd: 8, footage: 'ready' },
-  { id: 'problemen', timeStart: 8, timeEnd: 15.01, footage: 'ready' },
-  { id: 'overdracht', timeStart: 15.01, timeEnd: 22.64, footage: 'ready' },
-  { id: 'overdracht-blijft', timeStart: 22.64, timeEnd: 32.64, footage: 'ready' },
-  { id: 'team', timeStart: 32.64, timeEnd: 42.14, footage: 'ready' },
-  { id: 'team-groeit', timeStart: 42.14, timeEnd: 50.03, footage: 'ready' },
-  { id: 'aanpak', timeStart: 50.03, timeEnd: 57.03, footage: 'ready' },
-  { id: 'niveaus', timeStart: 57.03, timeEnd: 64.05, footage: 'ready' },
-  { id: 'use-cases', timeStart: 64.05, timeEnd: 71.09, footage: 'ready' },
-  { id: 'diensten', timeStart: 71.09, timeEnd: 77.04, footage: 'ready' },
-  { id: 'breder-dan-chat', timeStart: 77.04, timeEnd: 85, footage: 'ready' },
-  { id: 'ai-act', timeStart: 85, timeEnd: 92.03, footage: 'ready' },
-  { id: 'afspraak', timeStart: 92.03, timeEnd: 99.06, footage: 'ready' },
-  { id: 'blog', timeStart: 99.06, timeEnd: 106.08, footage: 'ready' },
-  { id: 'faq', timeStart: 106.08, timeEnd: 113.11, footage: 'ready' },
-  { id: 'contact', timeStart: 113.11, timeEnd: 119.71, footage: 'ready' },
+  { id: 'hero', timeStart: 0, timeEnd: 4, footage: 'ready' },
+  { id: 'problemen', timeStart: 4, timeEnd: 9.042, footage: 'ready' },
+  { id: 'overdracht', timeStart: 9.042, timeEnd: 14.083, footage: 'ready' },
+  { id: 'overdracht-blijft', timeStart: 14.083, timeEnd: 19.125, footage: 'ready' },
+  { id: 'team', timeStart: 19.125, timeEnd: 24.167, footage: 'ready' },
+  { id: 'team-groeit', timeStart: 24.167, timeEnd: 29.208, footage: 'ready' },
+  { id: 'aanpak', timeStart: 29.208, timeEnd: 34.25, footage: 'ready' },
+  { id: 'niveaus', timeStart: 34.25, timeEnd: 39.292, footage: 'ready' },
+  { id: 'use-cases', timeStart: 39.292, timeEnd: 44.333, footage: 'ready' },
+  { id: 'diensten', timeStart: 44.333, timeEnd: 49.375, footage: 'ready' },
+  { id: 'breder-dan-chat', timeStart: 49.375, timeEnd: 54.417, footage: 'ready' },
+  { id: 'ai-act', timeStart: 54.417, timeEnd: 59.458, footage: 'ready' },
+  { id: 'afspraak', timeStart: 59.458, timeEnd: 64.5, footage: 'ready' },
+  { id: 'blog', timeStart: 64.5, timeEnd: 69.542, footage: 'ready' },
+  { id: 'faq', timeStart: 69.542, timeEnd: 74.583, footage: 'ready' },
+  { id: 'contact', timeStart: 74.583, timeEnd: 78.583, footage: 'ready' },
 ] as const;
 ---
 
@@ -583,15 +583,23 @@ const chapters = [
     // Hoofdstukken die twee filmscènes dragen zijn ruim twee schermen hoog en
     // krijgen zo ook twee keer zoveel scrollruimte, waardoor de film overal
     // even snel loopt. Meten kost layout, dus alleen bij opbouw en herschaling.
+    //
+    // Het eerste en het laatste hoofdstuk tellen een half scherm minder mee. De
+    // eerste halve schermhoogte ligt al in beeld voor je scrolt en de laatste
+    // blijft in beeld na het scrollen. Zo wisselt de scène precies wanneer de
+    // grens tussen twee hoofdstukken het midden van het scherm kruist, en zit
+    // elke scène halfweg wanneer haar kader in het midden staat.
     function measureChapterWeights() {
       chapterElements.forEach((chapter, index) => {
-        timings[index].weight = chapter.offsetHeight || 1;
+        const isEdge = index === 0 || index === chapterElements.length - 1;
+        const edge = isEdge ? window.innerHeight / 2 : 0;
+        timings[index].weight = chapter.offsetHeight - edge || 1;
       });
     }
 
     let targetTime = 0;
     let renderedTime = 0;
-    let duration = 58.08;
+    let duration = 78.583;
     let animationFrame = 0;
     let lastSeek = 0;
     let storyVisible = false;
@@ -796,7 +804,9 @@ const chapters = [
       syncAutoplayButton();
       sources.forEach((source) => {
         if (!source.src && source.dataset.src) {
-          source.src = source.dataset.src;
+          // Versie van de film: Cloudflare en browsers bewaren de video een week.
+          // Verhoog dit bij elke nieuwe film, anders loopt de oude film op nieuwe tijden.
+          source.src = `${source.dataset.src}?v=20261228`;
         }
       });
       video.load();

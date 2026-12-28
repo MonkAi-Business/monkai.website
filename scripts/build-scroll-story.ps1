@@ -76,7 +76,7 @@ for ($index = 0; $index -lt $scenes.Count; $index += 1) {
   $trimStartText = $trimStart.ToString('0.######', $culture)
   $trimEndText = $trimEnd.ToString('0.######', $culture)
   $effectiveDurations += $trimEnd - $trimStart
-  $filterParts += "[${index}:v]trim=start=$trimStartText`:end=$trimEndText,setpts=PTS-STARTPTS,scale=1280:720:flags=lanczos,fps=24,format=yuv420p[v$index]"
+  $filterParts += "[${index}:v]trim=start=$trimStartText`:end=$trimEndText,setpts=PTS-STARTPTS,scale=1920:1080:flags=lanczos,fps=24,format=yuv420p[v$index]"
 }
 
 $concatInputs = (0..($scenes.Count - 1) | ForEach-Object { "[v$_]" }) -join ''
@@ -115,7 +115,8 @@ $mp4Arguments = @(
   '-an',
   '-c:v', 'libx264',
   '-preset', 'medium',
-  '-crf', '23',
+  '-crf', '24',
+  '-aq-mode', '3',
   '-g', "$keyframeInterval",
   '-keyint_min', "$keyframeInterval",
   '-sc_threshold', '0',
@@ -136,11 +137,12 @@ $webmArguments = @(
   '-map', '[story]',
   '-an',
   '-c:v', 'libvpx-vp9',
-  '-crf', '34',
+  '-crf', '36',
   '-b:v', '0',
   '-g', "$keyframeInterval",
   '-row-mt', '1',
-  '-cpu-used', '4',
+  '-tile-columns', '2',
+  '-cpu-used', '5',
   $webmPath
 )
 
